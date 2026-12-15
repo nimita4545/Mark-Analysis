@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Marks Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 24px; background: #f1f5f9; color: #1e293b; }
+    h1 { text-align: center; margin-bottom: 4px; }
+    .subtitle { text-align: center; color: #64748b; margin-bottom: 24px; }
+    #status { text-align: center; color: #64748b; margin-bottom: 20px; font-weight: 500; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1300px; margin: auto; }
+    .card { background: white; padding: 20px; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .card h2 { margin: 0 0 14px; font-size: 15px; color: #334155; font-weight: 600; }
+    canvas { max-height: 320px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>📊 Student Marks Dashboard</h1>
+  <p class="subtitle">Powered by Supabase + Chart.js</p>
+  <p id="status">Connecting to database…</p>
+
+  <div class="grid">
+    <div class="card"><h2>Average Marks per Subject</h2><canvas id="chart1"></canvas></div>
+    <div class="card"><h2>Top 5 Students</h2><canvas id="chart2"></canvas></div>
+    <div class="card"><h2>Marks Distribution</h2><canvas id="chart3"></canvas></div>
+    <div class="card"><h2>Class-wise Average</h2><canvas id="chart4"></canvas></div>
+    <div class="card"><h2>Pass / Fail Ratio</h2><canvas id="chart5"></canvas></div>
+    <div class="card"><h2>Exam Type Comparison</h2><canvas id="chart6"></canvas></div>
+    <div class="card"><h2>Gender-wise Average</h2><canvas id="chart7"></canvas></div>
+    <div class="card"><h2>Subject × Exam Type Average</h2><canvas id="chart8"></canvas></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
