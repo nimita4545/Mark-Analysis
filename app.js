@@ -1,5 +1,4 @@
-// ⚠️⚠️⚠️ REPLACE THESE TWO LINES WITH YOUR REAL VALUES ⚠️⚠️⚠️
-// Get them from: Supabase Dashboard → Settings → API
+// Supabase Configuration
 const SUPABASE_URL = "https://qfgbruxmhcqhsuwkpslk.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_n_UttSEJVn8nB1nkEFZghQ_AIJwDWjD";
 
@@ -18,17 +17,18 @@ async function loadData() {
     `);
 
   if (error) {
-    status.textContent = "❌ Error: " + error.message;
+    status.textContent = "Unable to load performance data. Please try again later.";
     console.error(error);
     return;
   }
 
   if (!marks || marks.length === 0) {
-    status.textContent = "⚠️ No data found. Run the SQL seed in Supabase.";
+    status.textContent = "No assessment records available.";
     return;
   }
 
-  status.textContent = `✅ Loaded ${marks.length} records from Supabase`;
+  // Clear status text on success for a clean, professional look
+  status.textContent = "";
 
   const rows = marks.map(m => ({
     marks: m.marks,
@@ -69,7 +69,7 @@ function drawChart1(rows) {
     type: "bar",
     data: {
       labels: sorted.map(x => x[0]),
-      datasets: [{ label: "Avg Marks", data: sorted.map(x => x[1]), backgroundColor: "#3b82f6" }],
+      datasets: [{ label: "Average Marks", data: sorted.map(x => x[1]), backgroundColor: "#3b82f6" }],
     },
   });
 }
@@ -81,7 +81,7 @@ function drawChart2(rows) {
     type: "bar",
     data: {
       labels: top5.map(x => x[0]),
-      datasets: [{ label: "Avg Marks", data: top5.map(x => x[1]), backgroundColor: "#22c55e" }],
+      datasets: [{ label: "Average Marks", data: top5.map(x => x[1]), backgroundColor: "#22c55e" }],
     },
     options: { indexAxis: "y" },
   });
@@ -99,8 +99,8 @@ function drawChart3(rows) {
   new Chart(document.getElementById("chart3"), {
     type: "bar",
     data: {
-      labels: ["<40", "40-59", "60-74", "75-89", "90+"],
-      datasets: [{ label: "Count", data: bins, backgroundColor: "#f97316" }],
+      labels: ["Below 40", "40–59", "60–74", "75–89", "90+"],
+      datasets: [{ label: "Number of Assessments", data: bins, backgroundColor: "#f97316" }],
     },
   });
 }
@@ -111,7 +111,7 @@ function drawChart4(rows) {
     type: "bar",
     data: {
       labels: Object.keys(avgs),
-      datasets: [{ label: "Avg Marks", data: Object.values(avgs), backgroundColor: "#a855f7" }],
+      datasets: [{ label: "Average Marks", data: Object.values(avgs), backgroundColor: "#a855f7" }],
     },
   });
 }
@@ -139,7 +139,7 @@ function drawChart6(rows) {
     type: "bar",
     data: {
       labels: exams,
-      datasets: [{ label: "Avg Marks", data: avgs, backgroundColor: "#0ea5e9" }],
+      datasets: [{ label: "Average Marks", data: avgs, backgroundColor: "#0ea5e9" }],
     },
   });
 }
@@ -150,7 +150,7 @@ function drawChart7(rows) {
     type: "bar",
     data: {
       labels: Object.keys(avgs).map(g => g === "M" ? "Male" : "Female"),
-      datasets: [{ label: "Avg Marks", data: Object.values(avgs), backgroundColor: ["#ec4899", "#6366f1"] }],
+      datasets: [{ label: "Average Marks", data: Object.values(avgs), backgroundColor: ["#ec4899", "#6366f1"] }],
     },
   });
 }
